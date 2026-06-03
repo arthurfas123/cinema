@@ -8,6 +8,16 @@ datasource db {
   provider = "postgresql"
 }
 
+model Usuario {
+  id            Int       @id @default(autoincrement())
+  nome          String
+  email         String    @unique
+  senha         String
+  resetToken    String?
+  resetTokenExp DateTime?
+  criadoEm      DateTime  @default(now())
+}
+
 model Genero {
   id     Int     @id @default(autoincrement())
   nome   String  @unique
@@ -50,6 +60,7 @@ model Ingresso {
   id        Int              @id @default(autoincrement())
   tipo      String
   valorPago Float
+  assento   String?
   sessaoId  Int
   sessao    Sessao           @relation(fields: [sessaoId], references: [id])
   pedidos   PedidoIngresso[]

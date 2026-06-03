@@ -8,6 +8,7 @@
  *
  * 🟢 You can import this file directly.
  */
+export type * from './models/Usuario.js'
 export type * from './models/Genero.js'
 export type * from './models/Filme.js'
 export type * from './models/Sala.js'

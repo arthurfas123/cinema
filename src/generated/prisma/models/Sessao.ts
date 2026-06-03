@@ -474,10 +474,6 @@ export type SessaoUncheckedUpdateManyWithoutSalaNestedInput = {
   deleteMany?: Prisma.SessaoScalarWhereInput | Prisma.SessaoScalarWhereInput[]
 }
 
-export type DateTimeFieldUpdateOperationsInput = {
-  set?: Date | string
-}
-
 export type FloatFieldUpdateOperationsInput = {
   set?: number
   increment?: number

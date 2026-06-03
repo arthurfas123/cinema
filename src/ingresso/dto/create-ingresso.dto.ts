@@ -1,5 +1,5 @@
-import { ApiProperty } from '@nestjs/swagger';
-import { IsInt, IsString, IsNumber, IsIn } from 'class-validator';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IsInt, IsString, IsNumber, IsIn, IsOptional } from 'class-validator';
 
 export class CreateIngressoDto {
   @ApiProperty({ example: 1 })
@@ -13,4 +13,8 @@ export class CreateIngressoDto {
   @ApiProperty({ example: 25.00 })
   @IsNumber()
   valorPago: number;
+
+  @ApiPropertyOptional({ example: 'A5', description: 'Identificação do assento' })
+  @IsOptional() @IsString()
+  assento?: string;
 }

@@ -20,11 +20,18 @@ export class IngressoService {
       );
     }
 
+    if (dto.assento && sessao.ingressos.some((i) => i.assento === dto.assento)) {
+      throw new BadRequestException(`Assento ${dto.assento} já está ocupado`);
+    }
+
     return this.prisma.ingresso.create({ data: dto });
   }
 
-  findAll() {
-    return this.prisma.ingresso.findMany({ include: { sessao: true } });
+  findAll(sessaoId?: number) {
+    return this.prisma.ingresso.findMany({
+      where: sessaoId ? { sessaoId } : undefined,
+      include: { sessao: true },
+    });
   }
 
   findOne(id: number) {

@@ -512,14 +512,6 @@ export type FilmeUncheckedUpdateManyWithoutGeneroNestedInput = {
   deleteMany?: Prisma.FilmeScalarWhereInput | Prisma.FilmeScalarWhereInput[]
 }
 
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
-}
-
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
-}
-
 export type FilmeCreateNestedOneWithoutSessoesInput = {
   create?: Prisma.XOR<Prisma.FilmeCreateWithoutSessoesInput, Prisma.FilmeUncheckedCreateWithoutSessoesInput>
   connectOrCreate?: Prisma.FilmeCreateOrConnectWithoutSessoesInput

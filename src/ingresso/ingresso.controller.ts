@@ -1,5 +1,5 @@
-import { Controller, Get, Post, Body, Param } from '@nestjs/common';
-import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
+import { Controller, Get, Post, Body, Param, Query } from '@nestjs/common';
+import { ApiTags, ApiOperation, ApiResponse, ApiQuery } from '@nestjs/swagger';
 import { IngressoService } from './ingresso.service';
 import { CreateIngressoDto } from './dto/create-ingresso.dto';
 
@@ -16,9 +16,10 @@ export class IngressoController {
   }
 
   @Get()
-  @ApiOperation({ summary: 'Listar ingressos' })
-  findAll() {
-    return this.ingressoService.findAll();
+  @ApiOperation({ summary: 'Listar ingressos (opcionalmente por sessão)' })
+  @ApiQuery({ name: 'sessaoId', required: false, type: Number })
+  findAll(@Query('sessaoId') sessaoId?: string) {
+    return this.ingressoService.findAll(sessaoId ? +sessaoId : undefined);
   }
 
   @Get(':id')

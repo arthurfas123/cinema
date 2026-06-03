@@ -42,6 +42,7 @@ export type IngressoMinAggregateOutputType = {
   id: number | null
   tipo: string | null
   valorPago: number | null
+  assento: string | null
   sessaoId: number | null
 }
 
@@ -49,6 +50,7 @@ export type IngressoMaxAggregateOutputType = {
   id: number | null
   tipo: string | null
   valorPago: number | null
+  assento: string | null
   sessaoId: number | null
 }
 
@@ -56,6 +58,7 @@ export type IngressoCountAggregateOutputType = {
   id: number
   tipo: number
   valorPago: number
+  assento: number
   sessaoId: number
   _all: number
 }
@@ -77,6 +80,7 @@ export type IngressoMinAggregateInputType = {
   id?: true
   tipo?: true
   valorPago?: true
+  assento?: true
   sessaoId?: true
 }
 
@@ -84,6 +88,7 @@ export type IngressoMaxAggregateInputType = {
   id?: true
   tipo?: true
   valorPago?: true
+  assento?: true
   sessaoId?: true
 }
 
@@ -91,6 +96,7 @@ export type IngressoCountAggregateInputType = {
   id?: true
   tipo?: true
   valorPago?: true
+  assento?: true
   sessaoId?: true
   _all?: true
 }
@@ -185,6 +191,7 @@ export type IngressoGroupByOutputType = {
   id: number
   tipo: string
   valorPago: number
+  assento: string | null
   sessaoId: number
   _count: IngressoCountAggregateOutputType | null
   _avg: IngressoAvgAggregateOutputType | null
@@ -215,6 +222,7 @@ export type IngressoWhereInput = {
   id?: Prisma.IntFilter<"Ingresso"> | number
   tipo?: Prisma.StringFilter<"Ingresso"> | string
   valorPago?: Prisma.FloatFilter<"Ingresso"> | number
+  assento?: Prisma.StringNullableFilter<"Ingresso"> | string | null
   sessaoId?: Prisma.IntFilter<"Ingresso"> | number
   sessao?: Prisma.XOR<Prisma.SessaoScalarRelationFilter, Prisma.SessaoWhereInput>
   pedidos?: Prisma.PedidoIngressoListRelationFilter
@@ -224,6 +232,7 @@ export type IngressoOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   tipo?: Prisma.SortOrder
   valorPago?: Prisma.SortOrder
+  assento?: Prisma.SortOrderInput | Prisma.SortOrder
   sessaoId?: Prisma.SortOrder
   sessao?: Prisma.SessaoOrderByWithRelationInput
   pedidos?: Prisma.PedidoIngressoOrderByRelationAggregateInput
@@ -236,6 +245,7 @@ export type IngressoWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.IngressoWhereInput | Prisma.IngressoWhereInput[]
   tipo?: Prisma.StringFilter<"Ingresso"> | string
   valorPago?: Prisma.FloatFilter<"Ingresso"> | number
+  assento?: Prisma.StringNullableFilter<"Ingresso"> | string | null
   sessaoId?: Prisma.IntFilter<"Ingresso"> | number
   sessao?: Prisma.XOR<Prisma.SessaoScalarRelationFilter, Prisma.SessaoWhereInput>
   pedidos?: Prisma.PedidoIngressoListRelationFilter
@@ -245,6 +255,7 @@ export type IngressoOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   tipo?: Prisma.SortOrder
   valorPago?: Prisma.SortOrder
+  assento?: Prisma.SortOrderInput | Prisma.SortOrder
   sessaoId?: Prisma.SortOrder
   _count?: Prisma.IngressoCountOrderByAggregateInput
   _avg?: Prisma.IngressoAvgOrderByAggregateInput
@@ -260,12 +271,14 @@ export type IngressoScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"Ingresso"> | number
   tipo?: Prisma.StringWithAggregatesFilter<"Ingresso"> | string
   valorPago?: Prisma.FloatWithAggregatesFilter<"Ingresso"> | number
+  assento?: Prisma.StringNullableWithAggregatesFilter<"Ingresso"> | string | null
   sessaoId?: Prisma.IntWithAggregatesFilter<"Ingresso"> | number
 }
 
 export type IngressoCreateInput = {
   tipo: string
   valorPago: number
+  assento?: string | null
   sessao: Prisma.SessaoCreateNestedOneWithoutIngressosInput
   pedidos?: Prisma.PedidoIngressoCreateNestedManyWithoutIngressoInput
 }
@@ -274,6 +287,7 @@ export type IngressoUncheckedCreateInput = {
   id?: number
   tipo: string
   valorPago: number
+  assento?: string | null
   sessaoId: number
   pedidos?: Prisma.PedidoIngressoUncheckedCreateNestedManyWithoutIngressoInput
 }
@@ -281,6 +295,7 @@ export type IngressoUncheckedCreateInput = {
 export type IngressoUpdateInput = {
   tipo?: Prisma.StringFieldUpdateOperationsInput | string
   valorPago?: Prisma.FloatFieldUpdateOperationsInput | number
+  assento?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sessao?: Prisma.SessaoUpdateOneRequiredWithoutIngressosNestedInput
   pedidos?: Prisma.PedidoIngressoUpdateManyWithoutIngressoNestedInput
 }
@@ -289,6 +304,7 @@ export type IngressoUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   tipo?: Prisma.StringFieldUpdateOperationsInput | string
   valorPago?: Prisma.FloatFieldUpdateOperationsInput | number
+  assento?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sessaoId?: Prisma.IntFieldUpdateOperationsInput | number
   pedidos?: Prisma.PedidoIngressoUncheckedUpdateManyWithoutIngressoNestedInput
 }
@@ -297,18 +313,21 @@ export type IngressoCreateManyInput = {
   id?: number
   tipo: string
   valorPago: number
+  assento?: string | null
   sessaoId: number
 }
 
 export type IngressoUpdateManyMutationInput = {
   tipo?: Prisma.StringFieldUpdateOperationsInput | string
   valorPago?: Prisma.FloatFieldUpdateOperationsInput | number
+  assento?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type IngressoUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   tipo?: Prisma.StringFieldUpdateOperationsInput | string
   valorPago?: Prisma.FloatFieldUpdateOperationsInput | number
+  assento?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sessaoId?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
@@ -326,6 +345,7 @@ export type IngressoCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   tipo?: Prisma.SortOrder
   valorPago?: Prisma.SortOrder
+  assento?: Prisma.SortOrder
   sessaoId?: Prisma.SortOrder
 }
 
@@ -339,6 +359,7 @@ export type IngressoMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   tipo?: Prisma.SortOrder
   valorPago?: Prisma.SortOrder
+  assento?: Prisma.SortOrder
   sessaoId?: Prisma.SortOrder
 }
 
@@ -346,6 +367,7 @@ export type IngressoMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   tipo?: Prisma.SortOrder
   valorPago?: Prisma.SortOrder
+  assento?: Prisma.SortOrder
   sessaoId?: Prisma.SortOrder
 }
 
@@ -419,6 +441,7 @@ export type IngressoUpdateOneRequiredWithoutPedidosNestedInput = {
 export type IngressoCreateWithoutSessaoInput = {
   tipo: string
   valorPago: number
+  assento?: string | null
   pedidos?: Prisma.PedidoIngressoCreateNestedManyWithoutIngressoInput
 }
 
@@ -426,6 +449,7 @@ export type IngressoUncheckedCreateWithoutSessaoInput = {
   id?: number
   tipo: string
   valorPago: number
+  assento?: string | null
   pedidos?: Prisma.PedidoIngressoUncheckedCreateNestedManyWithoutIngressoInput
 }
 
@@ -462,12 +486,14 @@ export type IngressoScalarWhereInput = {
   id?: Prisma.IntFilter<"Ingresso"> | number
   tipo?: Prisma.StringFilter<"Ingresso"> | string
   valorPago?: Prisma.FloatFilter<"Ingresso"> | number
+  assento?: Prisma.StringNullableFilter<"Ingresso"> | string | null
   sessaoId?: Prisma.IntFilter<"Ingresso"> | number
 }
 
 export type IngressoCreateWithoutPedidosInput = {
   tipo: string
   valorPago: number
+  assento?: string | null
   sessao: Prisma.SessaoCreateNestedOneWithoutIngressosInput
 }
 
@@ -475,6 +501,7 @@ export type IngressoUncheckedCreateWithoutPedidosInput = {
   id?: number
   tipo: string
   valorPago: number
+  assento?: string | null
   sessaoId: number
 }
 
@@ -497,6 +524,7 @@ export type IngressoUpdateToOneWithWhereWithoutPedidosInput = {
 export type IngressoUpdateWithoutPedidosInput = {
   tipo?: Prisma.StringFieldUpdateOperationsInput | string
   valorPago?: Prisma.FloatFieldUpdateOperationsInput | number
+  assento?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sessao?: Prisma.SessaoUpdateOneRequiredWithoutIngressosNestedInput
 }
 
@@ -504,6 +532,7 @@ export type IngressoUncheckedUpdateWithoutPedidosInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   tipo?: Prisma.StringFieldUpdateOperationsInput | string
   valorPago?: Prisma.FloatFieldUpdateOperationsInput | number
+  assento?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sessaoId?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
@@ -511,11 +540,13 @@ export type IngressoCreateManySessaoInput = {
   id?: number
   tipo: string
   valorPago: number
+  assento?: string | null
 }
 
 export type IngressoUpdateWithoutSessaoInput = {
   tipo?: Prisma.StringFieldUpdateOperationsInput | string
   valorPago?: Prisma.FloatFieldUpdateOperationsInput | number
+  assento?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pedidos?: Prisma.PedidoIngressoUpdateManyWithoutIngressoNestedInput
 }
 
@@ -523,6 +554,7 @@ export type IngressoUncheckedUpdateWithoutSessaoInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   tipo?: Prisma.StringFieldUpdateOperationsInput | string
   valorPago?: Prisma.FloatFieldUpdateOperationsInput | number
+  assento?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pedidos?: Prisma.PedidoIngressoUncheckedUpdateManyWithoutIngressoNestedInput
 }
 
@@ -530,6 +562,7 @@ export type IngressoUncheckedUpdateManyWithoutSessaoInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   tipo?: Prisma.StringFieldUpdateOperationsInput | string
   valorPago?: Prisma.FloatFieldUpdateOperationsInput | number
+  assento?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -567,6 +600,7 @@ export type IngressoSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   id?: boolean
   tipo?: boolean
   valorPago?: boolean
+  assento?: boolean
   sessaoId?: boolean
   sessao?: boolean | Prisma.SessaoDefaultArgs<ExtArgs>
   pedidos?: boolean | Prisma.Ingresso$pedidosArgs<ExtArgs>
@@ -577,6 +611,7 @@ export type IngressoSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   id?: boolean
   tipo?: boolean
   valorPago?: boolean
+  assento?: boolean
   sessaoId?: boolean
   sessao?: boolean | Prisma.SessaoDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["ingresso"]>
@@ -585,6 +620,7 @@ export type IngressoSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   id?: boolean
   tipo?: boolean
   valorPago?: boolean
+  assento?: boolean
   sessaoId?: boolean
   sessao?: boolean | Prisma.SessaoDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["ingresso"]>
@@ -593,10 +629,11 @@ export type IngressoSelectScalar = {
   id?: boolean
   tipo?: boolean
   valorPago?: boolean
+  assento?: boolean
   sessaoId?: boolean
 }
 
-export type IngressoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tipo" | "valorPago" | "sessaoId", ExtArgs["result"]["ingresso"]>
+export type IngressoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tipo" | "valorPago" | "assento" | "sessaoId", ExtArgs["result"]["ingresso"]>
 export type IngressoInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sessao?: boolean | Prisma.SessaoDefaultArgs<ExtArgs>
   pedidos?: boolean | Prisma.Ingresso$pedidosArgs<ExtArgs>
@@ -619,6 +656,7 @@ export type $IngressoPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     id: number
     tipo: string
     valorPago: number
+    assento: string | null
     sessaoId: number
   }, ExtArgs["result"]["ingresso"]>
   composites: {}
@@ -1048,6 +1086,7 @@ export interface IngressoFieldRefs {
   readonly id: Prisma.FieldRef<"Ingresso", 'Int'>
   readonly tipo: Prisma.FieldRef<"Ingresso", 'String'>
   readonly valorPago: Prisma.FieldRef<"Ingresso", 'Float'>
+  readonly assento: Prisma.FieldRef<"Ingresso", 'String'>
   readonly sessaoId: Prisma.FieldRef<"Ingresso", 'Int'>
 }
     

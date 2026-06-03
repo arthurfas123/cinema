@@ -292,18 +292,6 @@ export type GeneroScalarRelationFilter = {
   isNot?: Prisma.GeneroWhereInput
 }
 
-export type StringFieldUpdateOperationsInput = {
-  set?: string
-}
-
-export type IntFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type GeneroCreateNestedOneWithoutFilmesInput = {
   create?: Prisma.XOR<Prisma.GeneroCreateWithoutFilmesInput, Prisma.GeneroUncheckedCreateWithoutFilmesInput>
   connectOrCreate?: Prisma.GeneroCreateOrConnectWithoutFilmesInput

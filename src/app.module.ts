@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
@@ -9,9 +10,10 @@ import { IngressoModule } from './ingresso/ingresso.module';
 import { LancheComboModule } from './lanche-combo/lanche-combo.module';
 import { PedidoModule } from './pedido/pedido.module';
 import { PrismaModule } from './prisma/prisma.module';
+import { AuthModule } from './auth/auth.module';
 
 @Module({
-  imports: [GeneroModule, FilmeModule, SalaModule, SessaoModule, IngressoModule, LancheComboModule, PedidoModule, PrismaModule],
+  imports: [AuthModule, GeneroModule, FilmeModule, SalaModule, SessaoModule, IngressoModule, LancheComboModule, PedidoModule, PrismaModule],
   controllers: [AppController],
   providers: [AppService],
 })

@@ -1,3 +1,36 @@
+# 🎬 Cinema — API + App
+
+Projeto full‑stack de cinema:
+
+- **`/` (backend)** — API REST em **NestJS + Prisma + PostgreSQL** com autenticação **JWT**.
+- **`frontend/`** — aplicativo **React Native (Expo)** que consome a API. Veja
+  [`frontend/README.md`](frontend/README.md).
+
+## Subir o backend
+
+```bash
+npm install
+npx prisma migrate dev      # aplica as migrations (precisa do Postgres no .env)
+npm run seed                # popula filmes, salas, sessões e lanches de exemplo
+npm run start:dev           # API em http://localhost:3000  | Swagger em /api
+```
+
+## Endpoints de autenticação (JWT)
+
+| Método | Rota | Descrição |
+| --- | --- | --- |
+| POST | `/auth/register` | Cadastra usuário e retorna `{ token, usuario }` |
+| POST | `/auth/login` | Login, retorna `{ token, usuario }` |
+| POST | `/auth/forgot-password` | Gera token de recuperação de senha |
+| POST | `/auth/reset-password` | Redefine a senha com o token |
+| GET | `/auth/me` | Dados do usuário autenticado (requer Bearer) |
+
+A senha é armazenada com hash **bcrypt**. A rota `POST /pedido` é protegida por
+`JwtAuthGuard` (exige `Authorization: Bearer <token>`). O segredo e a expiração do
+JWT são configurados em `.env` (`JWT_SECRET`, `JWT_EXPIRES_IN`).
+
+---
+
 <p align="center">
   <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
 </p>
